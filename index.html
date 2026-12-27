@@ -170,7 +170,7 @@
 .svl-tuft--c { fill: var(--svl-grass-3); }
 .svl-house-body { fill: var(--svl-house); }
 .svl-house-roof { fill: var(--svl-house-roof); }
-.svl-pig-art, .svl-pig-move, .svl-pig-breath { will-change: transform; }
+/* will-change на десятках SVG-групп только вредит памяти на телефонах — оставляем композитору обычные transform */
 
 /* Глаза и состояния свинок */
 .svl-pig .svl-eye-open,
@@ -197,7 +197,6 @@
 .svl-pig-pos.is-dragging .svl-pig-art { cursor: grabbing; }
 
 /* Крупные детали */
-.svl-ear, .svl-tail, .svl-arm, .svl-bow, .svl-snout, .svl-scarf-tail, .svl-tuft-hair { will-change: transform; }
 .svl-zzz { opacity: 0; }
 .svl-zzz text {
   font-family: "Nunito", "Segoe UI", sans-serif;
@@ -264,12 +263,10 @@
   padding: 0;
   border-radius: 50%;
   border: 1.5px solid rgba(255, 255, 255, .6);
-  background: rgba(255, 248, 235, .86);
+  background: rgba(255, 247, 233, .95);
   color: #5a354b;
   font-family: inherit;
-  box-shadow: 0 6px 18px rgba(20, 12, 36, .2), inset 0 1px 0 rgba(255, 255, 255, .7);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 10px rgba(20, 12, 36, .16), inset 0 1px 0 rgba(255, 255, 255, .7);
   transition: transform .16s ease, background .2s ease, box-shadow .2s ease;
 }
 .svl-sound:hover { background: #fffaf0; }
@@ -294,12 +291,10 @@
   padding: 0 13px 0 8px;
   border-radius: 999px;
   border: 1.5px solid rgba(255, 255, 255, .68);
-  background: rgba(255, 248, 235, .9);
+  background: rgba(255, 246, 232, .96);
   color: #5a354b;
   font-family: inherit;
-  box-shadow: 0 6px 18px rgba(20, 12, 36, .2), inset 0 1px 0 rgba(255, 255, 255, .72);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 10px rgba(20, 12, 36, .16), inset 0 1px 0 rgba(255, 255, 255, .72);
   transition: transform .15s ease, background .2s ease, box-shadow .2s ease, border-color .2s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -312,7 +307,6 @@
   display: block;
   overflow: visible;
   transform-origin: 50% 55%;
-  will-change: transform;
 }
 .svl-hryuk-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; text-align: left; }
 .svl-hryuk-main { font-size: 13.5px; font-weight: 800; letter-spacing: .01em; color: #4b2d40; }
@@ -331,7 +325,6 @@
   box-shadow: 0 6px 20px rgba(214, 63, 109, .3), inset 0 1px 0 #fff;
 }
 .svl-hryuk.is-playing .svl-hryuk-sub { color: #c03563; }
-.svl-hryuk.is-playing .svl-hryuk-icon { filter: drop-shadow(0 0 5px rgba(255, 125, 155, .55)); }
 .svl-hryuk:focus-visible {
   outline: 3px solid #4b2d40;
   outline-offset: 2px;
@@ -365,7 +358,6 @@
   opacity: 0;
   visibility: hidden;
   transform-origin: 50% 100%;
-  will-change: transform, opacity;
 }
 .svl-bubble::after {
   content: "";
@@ -394,21 +386,18 @@
   position: absolute;
   left: 0;
   top: 0;
-  will-change: transform, opacity;
 }
-.svl-heart-fx { display: block; overflow: visible; filter: drop-shadow(0 3px 5px rgba(120, 30, 60, .22)); }
+.svl-heart-fx { display: block; overflow: visible; }
 .svl-petal {
   width: 11px;
   height: 15px;
   border-radius: 82% 8% 78% 10%;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
 }
 .svl-spark {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #fff3bd;
-  box-shadow: 0 0 10px 2px rgba(255, 232, 150, .8);
+  background: radial-gradient(circle, #fff8d8 0%, rgba(255, 226, 140, .85) 45%, rgba(255, 226, 140, 0) 72%);
 }
 .svl-dust {
   position: absolute;
@@ -417,7 +406,6 @@
   border-radius: 50%;
   background: rgba(255, 246, 230, .85);
   left: 0; top: 0;
-  will-change: transform, opacity;
 }
 
 /* Праздничный баннер */
@@ -458,19 +446,16 @@
   max-width: calc(100% - 28px);
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(45, 27, 49, .72);
+  background: rgba(45, 27, 49, .84);
   border: 1px solid rgba(255, 244, 226, .2);
   color: #fff4e3;
   font-size: 11.5px;
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
-  box-shadow: 0 4px 14px rgba(22, 10, 28, .25);
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
+  box-shadow: 0 3px 10px rgba(22, 10, 28, .2);
   pointer-events: none;
   transform: translateX(-50%);
-  will-change: transform, opacity;
 }
 .svl-hint b { color: #ffd8a8; font-weight: 800; }
 
@@ -480,10 +465,9 @@
   inset: 0;
   z-index: 4;
   pointer-events: none;
-  opacity: .34;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.72'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
+  opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.72'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
 }
 
 /* ---------- Нижняя панель ---------- */
@@ -507,7 +491,7 @@
   z-index: 0;
   border-radius: inherit;
   pointer-events: none;
-  opacity: .1;
+  opacity: .045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
   background-size: 140px 140px;
 }
@@ -1876,11 +1860,14 @@
      РЕЕСТР АНИМАЦИЙ — чтобы ставить всё на паузу вне экрана
      ============================================================ */
   const anims = new Set();
+  const ambientAnims = new Set(); // декоративные фоновые циклы — их можно выключить в lite-режиме
   function reg(anim) { anims.add(anim); return anim; }
+  function regAmbient(anim) { anims.add(anim); ambientAnims.add(anim); return anim; }
   function unreg(anim) { if (anim) anims.delete(anim); }
   function killAnim(anim) {
     if (!anim) return;
     anims.delete(anim);
+    ambientAnims.delete(anim);
     try { anim.kill(); } catch (err) { /* noop */ }
   }
   function delayed(sec, fn) {
@@ -1893,23 +1880,38 @@
     return dc;
   }
   function pauseRegistered() { anims.forEach((a) => { try { a.pause(); } catch (err) { /* noop */ } }); }
-  function resumeRegistered() { anims.forEach((a) => { try { a.resume(); } catch (err) { /* noop */ } }); }
+  function resumeRegistered() {
+    anims.forEach((a) => {
+      if (state.lite && ambientAnims.has(a)) return;
+      try { a.resume(); } catch (err) { /* noop */ }
+    });
+  }
 
   // Анимации, зависящие от времени/погоды (дождь, снег, звёзды, светлячки):
-  // они крутятся только когда реально видны, и тоже замирают вне экрана.
+  // они крутятся только когда реально видны, и тоже замирают вне экрана и в lite-режиме.
   const extraAnims = [];
   function regExtra(anim, gate) {
     extraAnims.push({ anim, gate });
-    if (!(state && state.active && !reduced && gate())) anim.pause();
+    if (!(state && state.active && !reduced && !state.lite && gate())) anim.pause();
     return anim;
   }
   function syncExtras() {
     extraAnims.forEach(({ anim, gate }) => {
       try {
-        if (state.active && !reduced && gate()) anim.resume();
+        if (state.active && !reduced && !state.lite && gate()) anim.resume();
         else anim.pause();
       } catch (err) { /* noop */ }
     });
+  }
+
+  // Lite-режим для слабых устройств: выключает декоративные фоновые циклы,
+  // оставляя дыхание, реплики, поцелуи, перетаскивание и праздник.
+  function enableLiteMode() {
+    if (state.lite) return;
+    state.lite = true;
+    app.classList.add("svl-lite");
+    ambientAnims.forEach((a) => { try { a.pause(); } catch (err) { /* noop */ } });
+    syncExtras();
   }
 
   const motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -2369,7 +2371,7 @@
   const state = {
     mode: "idle", // idle | press | drag | return | kiss | festival
     weather: "clear", time: 2, love: 0,
-    active: true, inView: true,
+    active: true, inView: true, lite: false,
     drag: null, pendingFestival: false, snoreKiss: false, kissContact: false,
     kissTl: null, returnTl: null, festivalTl: null, dozeTl: null, zzzTl: null, dozeWake: null, bannerTl: null,
     wakeAndrey: null, hintCall: null, hryukTl: null, hryukCall: null,
@@ -2459,7 +2461,8 @@
   function buildStars() {
     const rng = mulberry32(20261227);
     const frag = document.createDocumentFragment();
-    const count = 64;
+    const count = 46;
+    let made = 0;
     for (let i = 0; i < count; i++) {
       const x = 10 + rng() * 460;
       const y = -500 + rng() * 845;
@@ -2481,28 +2484,29 @@
         g.appendChild(c);
       }
       frag.appendChild(g);
+      // мерцает только каждая пятая звезда — остальные статичны, это сильно дешевле
+      if (!reduced && made % 5 === 0) {
+        regExtra(gsap.to(g, {
+          opacity: rand(0.25, 0.6), scale: rand(0.74, 1.1),
+          duration: rand(1.6, 3.4), repeat: -1, yoyo: true, ease: "sine.inOut",
+          delay: (i % 7) * 0.25, transformOrigin: "50% 50%"
+        }), () => state.time === 3 && state.weather !== "rain");
+      }
+      made++;
     }
     starsGroup.appendChild(frag);
-    $$(".svl-star", starsGroup).forEach((g, i) => {
-      if (reduced) return;
-      regExtra(gsap.to(g, {
-        opacity: rand(0.25, 0.62), scale: rand(0.72, 1.12),
-        duration: rand(1.3, 3.4), repeat: -1, yoyo: true, ease: "sine.inOut",
-        delay: (i % 9) * 0.24, transformOrigin: "50% 50%"
-      }), () => state.time >= 2 && state.weather !== "rain");
-    });
   }
 
   function buildFireflies() {
     const rng = mulberry32(777);
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 9; i++) {
       const outer = document.createElementNS(NS, "g");
       const g = document.createElementNS(NS, "g");
       g.setAttribute("class", "svl-firefly");
       let x, y;
-      if (i < 7) { x = 26 + rng() * 428; y = 278 + rng() * 48; }
-      else if (i < 12) { x = i % 2 ? 20 + rng() * 68 : 392 + rng() * 70; y = 346 + rng() * 86; }
-      else { x = 40 + rng() * 400; y = 498 + rng() * 34; }
+      if (i < 5) { x = 30 + rng() * 420; y = 280 + rng() * 44; }
+      else if (i < 8) { x = i % 2 ? 20 + rng() * 68 : 392 + rng() * 70; y = 352 + rng() * 74; }
+      else { x = 46 + rng() * 388; y = 500 + rng() * 28; }
       outer.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
       const halo = document.createElementNS(NS, "circle");
       halo.setAttribute("r", (6 + rng() * 5).toFixed(1));
@@ -2515,11 +2519,13 @@
       firefliesGroup.appendChild(outer);
       if (!reduced) {
         // внешняя группа держит позицию, внутренняя мягко дрейфует вокруг неё
-        const dx = rand(18, 34) * (rng() > 0.5 ? 1 : -1);
-        const dy = rand(10, 20) * (rng() > 0.5 ? 1 : -1);
+        const dx = rand(18, 32) * (rng() > 0.5 ? 1 : -1);
+        const dy = rand(10, 18) * (rng() > 0.5 ? 1 : -1);
         const gate = () => state.time === 3 && state.weather === "clear";
-        regExtra(gsap.to(g, { x: dx, y: dy, duration: rand(2.6, 4.6), repeat: -1, yoyo: true, ease: "sine.inOut", delay: rng() * 1.5 }), gate);
-        regExtra(gsap.to(g, { opacity: rand(0.35, 0.6), duration: rand(0.8, 1.6), repeat: -1, yoyo: true, ease: "sine.inOut", delay: rng() * 2 }), gate);
+        const tl = gsap.timeline({ repeat: -1, yoyo: true, delay: rng() * 1.6 });
+        tl.to(g, { x: dx, y: dy, duration: rand(3, 4.8), ease: "sine.inOut" }, 0)
+          .to(g, { opacity: rand(0.4, 0.65), duration: rand(1.4, 2.4), ease: "sine.inOut" }, 0);
+        regExtra(tl, gate);
       } else {
         gsap.set(g, { opacity: 0.85 });
       }
@@ -2528,17 +2534,17 @@
 
   function buildRain() {
     const rng = mulberry32(4242);
-    for (let i = 0; i < 64; i++) {
+    for (let i = 0; i < 28; i++) {
       const x = -10 + rng() * 500;
       const y = -500 + rng() * 1060;
-      const len = 13 + rng() * 12;
+      const len = 14 + rng() * 12;
       const line = document.createElementNS(NS, "line");
       line.setAttribute("x1", x.toFixed(1)); line.setAttribute("y1", y.toFixed(1));
       line.setAttribute("x2", (x - 5).toFixed(1)); line.setAttribute("y2", (y + len).toFixed(1));
       line.setAttribute("stroke", rng() > 0.35 ? "#d9ecff" : "#bcd9f2");
-      line.setAttribute("stroke-width", (1.5 + rng() * 1.2).toFixed(2));
+      line.setAttribute("stroke-width", (1.6 + rng() * 1.2).toFixed(2));
       line.setAttribute("stroke-linecap", "round");
-      line.setAttribute("opacity", (0.45 + rng() * 0.3).toFixed(2));
+      line.setAttribute("opacity", (0.5 + rng() * 0.3).toFixed(2));
       rainGroup.appendChild(line);
       if (!reduced) {
         const dur1 = rand(0.25, 0.34), dur2 = rand(0.28, 0.4);
@@ -2552,11 +2558,11 @@
 
   function buildSnow() {
     const rng = mulberry32(9090);
-    for (let i = 0; i < 52; i++) {
+    for (let i = 0; i < 24; i++) {
       const x = rng() * 480;
       const y = -500 + rng() * 1060;
       const c = document.createElementNS(NS, "circle");
-      const r = 1.3 + rng() * 2.5;
+      const r = 1.4 + rng() * 2.5;
       c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1));
       c.setAttribute("r", r.toFixed(2)); c.setAttribute("fill", "#ffffff");
       c.setAttribute("opacity", (0.55 + rng() * 0.4).toFixed(2));
@@ -2815,7 +2821,7 @@
       if (!reduced) {
         const r = loveHeart.getBoundingClientRect();
         const fr = fx.getBoundingClientRect();
-        spawnSparkles(r.left + r.width / 2 - fr.left, r.top + r.height / 2 - fr.top, full ? 10 : 4);
+        spawnSparkles(r.left + r.width / 2 - fr.left, r.top + r.height / 2 - fr.top, full ? 6 : 3);
       }
     } else {
       gsap.to(loveLiquid, { attr: { transform: `translate(0 ${yTarget.toFixed(2)})` }, duration: 0.5, ease: "power2.inOut", overwrite: "auto" });
@@ -2859,8 +2865,9 @@
     return s;
   }
 
-  function spawnKissHearts(count = 6, scale = 1) {
+  function spawnKissHearts(count = 5, scale = 1) {
     if (reduced) return;
+    count = state.lite ? Math.min(count, 3) : Math.min(count, 6);
     const base = worldToScene(240, 392);
     const layerW = fx.clientWidth;
     const sc = clamp(layerW / 390, 0.82, 1.15) * scale;
@@ -2875,25 +2882,22 @@
       const rot = rand(-24, 24);
       gsap.set(el, { x: x0, y: y0, xPercent: -50, yPercent: -50, opacity: 0, scale: 0.2, rotation: rot * 0.3 });
       const tl = gsap.timeline({
-        delay: i * 0.045,
+        delay: i * 0.04,
         onComplete: () => { anims.delete(tl); el.remove(); }
       });
-      tl.to(el, { opacity: 1, scale: 1, x: x0 + dx * 0.45, y: y0 - dy * 0.55, rotation: rot, duration: 0.32, ease: "back.out(2)" }, 0)
-        .to(el, { x: x0 + dx, y: y0 - dy, duration: 0.9, ease: "power1.out" }, 0.28)
-        .to(el, { opacity: 0, scale: 0.55, y: y0 - dy - 16, duration: 0.4, ease: "power1.in" }, 0.8);
+      tl.to(el, { opacity: 1, scale: 1, x: x0 + dx * 0.5, y: y0 - dy * 0.55, rotation: rot, duration: 0.34, ease: "power2.out" }, 0)
+        .to(el, { x: x0 + dx, y: y0 - dy - 12, opacity: 0, scale: 0.55, rotation: rot * 0.5, duration: 0.86, ease: "power1.out" }, 0.3);
       anims.add(tl);
     }
   }
 
-  function spawnSparkles(cx, cy, count = 6, spread = 34) {
+  function spawnSparkles(cx, cy, count = 4, spread = 34) {
     if (reduced) return;
+    count = state.lite ? Math.min(count, 2) : Math.min(count, 4);
     for (let i = 0; i < count; i++) {
       const el = document.createElement("i");
       el.className = "svl-spark";
-      const col = pick(["#fff3bd", "#ffe08c", "#ffd0df", "#fff8e8"]);
-      el.style.background = col;
-      el.style.boxShadow = `0 0 10px 2px ${col}`;
-      const size = rand(4, 8);
+      const size = rand(5, 9);
       el.style.width = `${size}px`; el.style.height = `${size}px`;
       fx.appendChild(el);
       const angle = rand(0, Math.PI * 2);
@@ -2908,6 +2912,7 @@
 
   function spawnDust(worldX, worldY, count = 5) {
     if (reduced) return;
+    count = state.lite ? Math.min(count, 2) : Math.min(count, 4);
     const pos = worldToScene(worldX, worldY);
     for (let i = 0; i < count; i++) {
       const el = document.createElement("i");
@@ -2924,8 +2929,9 @@
     }
   }
 
-  function spawnHeartBurst(nx, ny, count = 10) {
+  function spawnHeartBurst(nx, ny, count = 7) {
     if (reduced) return;
+    count = state.lite ? Math.min(count, 4) : Math.min(count, 7);
     const lw = fx.clientWidth, lh = fx.clientHeight;
     const cx = clamp(nx, 0.1, 0.9) * lw;
     const cy = clamp(ny, 0.12, 0.58) * lh;
@@ -2933,9 +2939,8 @@
     // вспышка
     const ring = document.createElement("i");
     ring.className = "svl-spark";
-    ring.style.width = "10px"; ring.style.height = "10px";
+    ring.style.width = "12px"; ring.style.height = "12px";
     ring.style.background = "radial-gradient(circle, rgba(255,248,224,.95) 0%, rgba(255,205,222,.45) 45%, rgba(255,205,222,0) 72%)";
-    ring.style.boxShadow = "0 0 24px 8px rgba(255,224,180,.35)";
     fx.appendChild(ring);
     gsap.set(ring, { x: cx, y: cy, xPercent: -50, yPercent: -50, opacity: 0, scale: 0.4 });
     const ringTl = gsap.timeline({ onComplete: () => { anims.delete(ringTl); ring.remove(); } });
@@ -2960,36 +2965,34 @@
       const dur = rand(0.85, 1.08);
       const tl = gsap.timeline({ delay: rand(0, 0.05), onComplete: () => { anims.delete(tl); el.remove(); } });
       tl.to(el, { opacity: 1, scale: 1, x: cx + dx, y: cy + dy, duration: dur * 0.55, ease: "power2.out" }, 0)
-        .to(el, { x: cx + dx * 1.2, y: cy + dy * 1.08 + rand(22, 46), rotation: rand(-70, 70), duration: dur * 0.6, ease: "power1.in" }, dur * 0.42)
-        .to(el, { opacity: 0, scale: 0.35, duration: dur * 0.36, ease: "power1.in" }, dur * 0.78);
+        .to(el, { x: cx + dx * 1.16, y: cy + dy * 1.06 + rand(22, 44), rotation: rand(-45, 45), opacity: 0, scale: 0.4, duration: dur * 0.55, ease: "power1.in" }, dur * 0.45);
       anims.add(tl);
     }
   }
 
-  function spawnPetals(count = 28) {
+  function spawnPetals(count = 30) {
     if (reduced) return;
+    count = state.lite ? Math.min(count, 6) : Math.min(count, 12);
     const lw = fx.clientWidth, lh = fx.clientHeight;
     const colors = ["#ffd0dc", "#ff9eb7", "#ff7d9c", "#ffe4b5", "#fff1dd", "#f7b7d2", "#ffc38e"];
     for (let i = 0; i < count; i++) {
       const el = document.createElement("i");
       el.className = "svl-petal";
-      const size = rand(0.65, 1.3);
+      const size = rand(0.75, 1.3);
       el.style.width = `${(11 * size).toFixed(1)}px`;
       el.style.height = `${(15 * size).toFixed(1)}px`;
       el.style.background = pick(colors);
       el.style.opacity = "0";
       fx.appendChild(el);
-      const x0 = rand(-10, lw + 10);
+      const x0 = rand(0, lw);
       const y0 = rand(-90, -10);
       const fall = lh + 130;
-      const drift = rand(-75, 75);
-      const dur = rand(3.1, 4.6);
+      const drift = rand(-70, 70);
+      const dur = rand(3.2, 4.4);
       gsap.set(el, { x: x0, y: y0, xPercent: -50, yPercent: -50, rotation: rand(0, 180), opacity: 0 });
-      const tl = gsap.timeline({ delay: rand(0, 0.85), onComplete: () => { anims.delete(tl); el.remove(); } });
-      tl.to(el, { opacity: 0.94, duration: 0.3 }, 0)
-        .to(el, { y: y0 + fall, duration: dur, ease: "none" }, 0)
-        .to(el, { x: x0 + drift, duration: dur * 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0)
-        .to(el, { rotation: `+=${rand(200, 440)}`, duration: dur, ease: "none" }, 0)
+      const tl = gsap.timeline({ delay: rand(0, 0.8), onComplete: () => { anims.delete(tl); el.remove(); } });
+      tl.to(el, { opacity: 0.94, duration: 0.3, ease: "none" }, 0)
+        .to(el, { y: y0 + fall, x: x0 + drift, rotation: `+=${rand(140, 300)}`, duration: dur, ease: "sine.inOut" }, 0)
         .to(el, { opacity: 0, duration: 0.4, ease: "power1.in" }, Math.max(0, dur - 0.4));
       anims.add(tl);
     }
@@ -3175,7 +3178,7 @@
     if (state.breathCall) { killAnim(state.breathCall); state.breathCall = null; }
     state.breathCall = delayed(delayMs / 1000, () => {
       state.breathCall = null;
-      if (state.active && state.weather === "winter" && (state.mode === "idle" || state.mode === "kiss") && !reduced) spawnBreath();
+      if (state.active && state.weather === "winter" && (state.mode === "idle" || state.mode === "kiss") && !reduced && !state.lite) spawnBreath();
       scheduleBreath(rand(2700, 4800));
     });
   }
@@ -3323,7 +3326,7 @@
     }
     if (!reduced) {
       const pt = worldToScene(+gsap.getProperty(s.pos, "x") + 6, +gsap.getProperty(s.pos, "y") - 144);
-      spawnSparkles(pt.x, pt.y, 4, 24);
+      spawnSparkles(pt.x, pt.y, 3, 24);
     }
     playSashaGruntAudio();
   }
@@ -3478,7 +3481,7 @@
     tweenBlush("sasha", 0.99, 0.35);
     tweenBlush("andrey", 0.82, 0.4);
     // сердечки
-    spawnKissHearts(reduced ? 0 : (opts.afterReturn ? 7 : randInt(5, 7)), reduced ? 0 : 1);
+    spawnKissHearts(reduced ? 0 : (opts.afterReturn ? 6 : randInt(4, 5)), reduced ? 0 : 1);
     // реплики
     if (state.snoreKiss) {
       const line = pickDifferent(PHRASES.sasha.kiss, state.lastPhrase.sasha);
@@ -3715,20 +3718,19 @@
     anims.add(tl);
 
     if (!reduced) {
-      // салют из сердечек
+      // салют из сердечек (немного реже и легче, чтобы телефон не подтормаживал)
       const bursts = [
-        { t: 0.12, x: 0.22, y: 0.25 }, { t: 0.58, x: 0.76, y: 0.24 }, { t: 1.04, x: 0.48, y: 0.14 },
-        { t: 1.48, x: 0.3, y: 0.2 }, { t: 1.9, x: 0.7, y: 0.28 }, { t: 2.34, x: 0.5, y: 0.22 },
-        { t: 2.82, x: 0.17, y: 0.33 }, { t: 3.14, x: 0.83, y: 0.3 }, { t: 3.52, x: 0.5, y: 0.18 }
+        { t: 0.12, x: 0.24, y: 0.26 }, { t: 0.62, x: 0.74, y: 0.24 }, { t: 1.12, x: 0.48, y: 0.15 },
+        { t: 1.72, x: 0.28, y: 0.22 }, { t: 2.24, x: 0.7, y: 0.28 }, { t: 2.92, x: 0.5, y: 0.19 }
       ];
       bursts.forEach((b) => {
         const dc = delayed(b.t, () => {
-          if (state.mode === "festival") spawnHeartBurst(b.x, b.y, randInt(8, 11));
+          if (state.mode === "festival") spawnHeartBurst(b.x, b.y, randInt(6, 7));
         });
         state.festivalCalls.push(dc);
       });
       // лепестки
-      spawnPetals(30);
+      spawnPetals(12);
 
       // танец
       const hop = (pig, t, height, side, rot, dur) => {
@@ -3777,7 +3779,7 @@
         .to(a.pos, { x: base.andrey - kissShift, duration: 0.22, ease: "power2.out" }, 3.46)
         .call(() => {
           if (state.mode !== "festival") return;
-          spawnKissHearts(7, 1.05);
+          spawnKissHearts(5, 1.05);
           Sound.smack(0.9);
         }, null, 3.7)
         .to(s.pos, { x: base.sasha, duration: 0.4, ease: "power2.inOut" }, 3.94)
@@ -4113,24 +4115,21 @@
 
   function initAmbient() {
     if (reduced) return;
-    // дыхание
-    reg(gsap.to(pigs.sasha.breath, { scaleY: 1.022, scaleX: 0.995, y: -1.2, duration: 2.4, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 100%" }));
-    reg(gsap.to(pigs.andrey.breath, { scaleY: 1.027, scaleX: 0.993, y: -1.4, duration: 3.15, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 100%", delay: 0.35 }));
-    // облака
-    $$(".svl-cloud-drift", scene).forEach((c, i) => {
-      reg(gsap.to(c, { x: i % 2 ? 22 : -26, duration: rand(9, 16), repeat: -1, yoyo: true, ease: "sine.inOut", delay: -rand(0, 5) }));
+    // дыхание (лёгкие твины на маленьких группах)
+    regAmbient(gsap.to(pigs.sasha.breath, { scaleY: 1.022, scaleX: 0.995, y: -1.2, duration: 2.4, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 100%" }));
+    regAmbient(gsap.to(pigs.andrey.breath, { scaleY: 1.027, scaleX: 0.993, y: -1.4, duration: 3.15, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 100%", delay: 0.35 }));
+    // облака: двигаются только три основных, высокие остаются статичными
+    $$(".svl-cloud-drift", scene).slice(0, 3).forEach((c, i) => {
+      regAmbient(gsap.to(c, { x: i % 2 ? 20 : -24, duration: rand(14, 20), repeat: -1, yoyo: true, ease: "sine.inOut", delay: -rand(0, 5) }));
     });
-    // трава и цветы
-    $$(".svl-sway", scene).forEach((el, i) => {
-      const amp = 2.2 + (i % 3) * 0.6;
-      reg(gsap.to(el, { rotation: i % 2 ? amp : -amp, duration: rand(2.1, 3.7), repeat: -1, yoyo: true, ease: "sine.inOut", delay: -rand(0, 2.4), transformOrigin: "50% 100%" }));
+    // трава и цветы: колышется каждая третья группа, остальные статичны
+    $$(".svl-sway", scene).filter((_, i) => i % 3 === 0).forEach((el, i) => {
+      const amp = 2.2 + (i % 2) * 0.5;
+      regAmbient(gsap.to(el, { rotation: i % 2 ? amp : -amp, duration: rand(2.8, 4.4), repeat: -1, yoyo: true, ease: "sine.inOut", delay: -rand(0, 2.4), transformOrigin: "50% 100%" }));
     });
-    // крона, фонарик, лопух, лучи
-    reg(gsap.to($(".svl-canopy-sway", scene), { rotation: 1.05, duration: 5.8, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "62% 86%" }));
-    reg(gsap.to($(".svl-lantern-sway", scene), { rotation: 2.8, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 0%" }));
-    reg(gsap.to($(".svl-leaf-sway", scene), { rotation: 1.5, y: -1.4, duration: 3.5, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 100%" }));
-    regExtra(gsap.to($(".svl-sun-rays", scene), { rotation: 360, duration: 95, repeat: -1, ease: "none", transformOrigin: "50% 50%" }), () => state.time === 1 && state.weather !== "rain");
-    regExtra(gsap.to($(".svl-lantern-glow circle", scene), { opacity: 0.82, scale: 1.06, duration: 1.4, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 50%" }), () => state.time >= 2 && state.weather !== "rain");
+    // фонарик и лопух; крона и солнечные лучи не крутятся постоянно — это экономит перерисовку больших SVG-областей
+    regAmbient(gsap.to($(".svl-lantern-sway", scene), { rotation: 2.6, duration: 3.2, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 0%" }));
+    regAmbient(gsap.to($(".svl-leaf-sway", scene), { rotation: 1.4, y: -1.2, duration: 3.8, repeat: -1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 100%" }));
     $$(".svl-leaf-drops ellipse", scene).forEach((d, i) => {
       regExtra(gsap.fromTo(d, { y: -4, opacity: 0.85 }, { y: 34, opacity: 0, duration: 1.5, repeat: -1, repeatDelay: rand(0.4, 1.2), delay: i * 0.45, ease: "power1.in" }), () => state.weather === "rain");
     });
@@ -4145,8 +4144,9 @@
   }
 
   function scheduleBlink(key) {
-    if (reduced) return;
-    state.blinkCalls[key] = delayed(rand(1.8, 4.6), () => {
+    if (reduced || state.lite) return;
+    state.blinkCalls[key] = delayed(rand(2.2, 5.4), () => {
+      if (state.lite) return;
       const p = pigs[key];
       if (state.mode !== "kiss" && state.mode !== "festival" && !p.pos.classList.contains("is-sleep") && !p.pos.classList.contains("is-awake") && !p.pos.classList.contains("is-blinking")) {
         p.pos.classList.add("is-blinking");
@@ -4157,8 +4157,9 @@
   }
 
   function scheduleTwitch(key) {
-    if (reduced) return;
-    state.twitchCalls[key] = delayed(rand(2.4, 5.4), () => {
+    if (reduced || state.lite) return;
+    state.twitchCalls[key] = delayed(rand(3.2, 6.6), () => {
+      if (state.lite) return;
       const p = pigs[key];
       if (state.mode === "idle" && !p.pos.classList.contains("is-dragging")) {
         const targets = [p.tail, p.earNear, p.earFar];
@@ -4232,6 +4233,32 @@
   });
 
   /* ============================================================
+     АВТО-ОБЛЕГЧЕНИЕ ДЛЯ СЛАБЫХ УСТРОЙСТВ
+     Если кадры идут медленнее ~30 fps, выключаем декоративные фоновые циклы:
+     дыхание, облака, траву, фонарик, звёзды, дождь/снег и светлячков.
+     Интерактив (тапы, поцелуи, перетаскивание, праздник) остаётся.
+     ============================================================ */
+  let perfWatchStarted = false;
+  function watchPerformance() {
+    if (reduced || state.lite || perfWatchStarted) return;
+    perfWatchStarted = true;
+    let last = 0, warm = 0;
+    const samples = [];
+    function step(now) {
+      if (!state.active) { last = 0; requestAnimationFrame(step); return; }
+      if (!last) { last = now; requestAnimationFrame(step); return; }
+      const dt = now - last;
+      last = now;
+      if (warm < 24) { warm++; } else samples.push(dt);
+      if (samples.length < 42) { requestAnimationFrame(step); return; }
+      samples.sort((a, b) => a - b);
+      const median = samples[Math.floor(samples.length / 2)];
+      if (median > 34) enableLiteMode();
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ============================================================
      СТАРТ
      ============================================================ */
   function boot() {
@@ -4272,6 +4299,8 @@
     scheduleBreath(rand(2600, 4200));
 
     ready = true;
+    // через пару секунд после старта проверяем реальную частоту кадров
+    if (!reduced) setTimeout(watchPerformance, 900);
 
     // следим за размерами сцены
     if ("ResizeObserver" in window) {
